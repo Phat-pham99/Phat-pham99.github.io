@@ -1,8 +1,9 @@
-import BtopPanel from './BtopPanel.jsx';
+import type { ReactNode } from 'react';
+import BtopPanel from './BtopPanel';
 import usePortfolio from '../hooks/usePortfolio';
 import { useI18n } from '../i18n/I18nContext';
 
-function ExtLink({ href, title, children }) {
+function ExtLink({ href, title, children }: { href: string; title: string; children: ReactNode }) {
   return (
     <a
       href={href}
@@ -26,10 +27,10 @@ const BIO_LINES = [
   'piano, dig into data science, and ship small fun projects.',
 ];
 
-function wrapText(text, width = 50) {
+function wrapText(text: string, width = 50) {
   if (!text) return [];
   const paragraphs = text.split(/\n+/).filter(Boolean);
-  const lines = [];
+  const lines: string[] = [];
   for (const para of paragraphs) {
     const words = para.split(/\s+/);
     let current = '';
@@ -53,11 +54,11 @@ export default function About() {
   const basics = data?.basics;
   const summary = t.about.summary ?? basics?.summary?.trim();
   const displayLines = summary ? wrapText(summary) : BIO_LINES;
-  const infoItems = [
+  const infoItems: Array<[string, ReactNode]> = [
     ['LOCATION', basics?.location || 'Ho Chi Minh City, VN'],
     ['TIMEZONE', 'UTC+7'],
-    ['EDITOR', <ExtLink href="https://micro-editor.github.io/" title={t.about.editorTitle}>Micro</ExtLink>],
-    ['SHELL', <ExtLink href="https://www.zsh.org/" title={t.about.shellTitle}>zsh</ExtLink>],
+    ['EDITOR', <ExtLink key="editor" href="https://micro-editor.github.io/" title={t.about.editorTitle}>Micro</ExtLink>],
+    ['SHELL', <ExtLink key="shell" href="https://www.zsh.org/" title={t.about.shellTitle}>zsh</ExtLink>],
     [
       'DISTRO',
       <>

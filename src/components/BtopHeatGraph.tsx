@@ -1,11 +1,16 @@
-import { memo } from 'react';
+import { memo, type CSSProperties } from 'react';
 
-function mix(start, end, amount) {
-  return start.map((channel, index) => Math.round(channel + (end[index] - channel) * amount));
+type RGB = readonly [number, number, number];
+type Stop = readonly [position: number, color: RGB];
+
+export type HeatStyle = CSSProperties & Record<`--${string}`, string | number>;
+
+function mix(start: RGB, end: RGB, amount: number) {
+  return start.map((channel, index) => Math.round(channel + ((end[index] ?? channel) - channel) * amount));
 }
 
-function fireColor(ratio, light) {
-  const stops = light
+function fireColor(ratio: number, light: boolean): readonly number[] {
+  const stops: readonly [Stop, ...Stop[]] = light
     ? [
         [0, [21, 128, 61]],
         [0.1, [161, 98, 7]],
@@ -21,13 +26,15 @@ function fireColor(ratio, light) {
         [1, [220, 38, 38]],
       ];
   const nextIndex = stops.findIndex(([position]) => ratio <= position);
-  if (nextIndex <= 0) return stops[0][1];
-  const [startPosition, startColor] = stops[nextIndex - 1];
-  const [endPosition, endColor] = stops[nextIndex];
+  const start = stops[nextIndex - 1];
+  const end = stops[nextIndex];
+  if (!start || !end) return stops[0][1];
+  const [startPosition, startColor] = start;
+  const [endPosition, endColor] = end;
   return mix(startColor, endColor, (ratio - startPosition) / (endPosition - startPosition));
 }
 
-export function heatStyle(value, max = 100) {
+export function heatStyle(value: number, max = 100): HeatStyle {
   const ratio = max > 0 ? Math.min(1, Math.max(0, value / max)) : 0;
   const dark = fireColor(ratio, false).join(' ');
   const light = fireColor(ratio, true).join(' ');
@@ -39,7 +46,7 @@ export function heatStyle(value, max = 100) {
   };
 }
 
-const BtopHeatGraph = memo(function BtopHeatGraph({ data, width = 36, max = 100 }) {
+const BtopHeatGraph = memo(function BtopHeatGraph({ data, width = 36, max = 100 }: { data: readonly number[]; width?: number; max?: number }) {
   const samples = data.slice(-width);
   const normalized = [...Array(Math.max(0, width - samples.length)).fill(0), ...samples];
 

@@ -1,12 +1,13 @@
 import { memo } from 'react';
-import BtopPanel from './BtopPanel.jsx';
+import BtopPanel from './BtopPanel';
 import useMeme from '../hooks/useMeme';
 import { useI18n } from '../i18n/I18nContext';
+import type { LocalMemeId } from '../data/memes';
 import microservicesBoats from '../assets/Microservices_meme_1.jpeg';
 import microservicesIq from '../assets/Microservices_meme_2.jpeg';
 import microservicesCortex from '../assets/Microservices_meme_3.png';
 
-const LOCAL_SRC = {
+const LOCAL_SRC: Record<LocalMemeId, string> = {
   'microservices-boats': microservicesBoats,
   'microservices-iq': microservicesIq,
   'microservices-cortex': microservicesCortex,
@@ -33,7 +34,7 @@ function Meme() {
           </p>
         ) : (
           <img
-            src={meme.url ?? LOCAL_SRC[meme.id]}
+            src={'url' in meme ? meme.url : LOCAL_SRC[meme.id]}
             alt={meme.alt}
             width={meme.width}
             height={meme.height}

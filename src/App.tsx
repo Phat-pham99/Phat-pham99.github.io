@@ -1,25 +1,25 @@
 import { useEffect } from 'react';
 import { BrowserRouter, Navigate, Route, Routes, useParams } from 'react-router-dom';
 import { usePrefersReducedMotion } from './hooks/useTypewriter';
-import { SECTIONS } from './data/site';
-import Navbar from './components/Navbar.jsx';
-import Hero from './components/Hero.jsx';
-import About from './components/About.jsx';
-import Experience from './components/Experience.jsx';
-import Skills from './components/Skills.jsx';
-import Projects from './components/Projects.jsx';
-import Contact from './components/Contact.jsx';
-import Footer from './components/Footer.jsx';
+import { isSection } from './data/site';
+import Navbar from './components/Navbar';
+import Hero from './components/Hero';
+import About from './components/About';
+import Experience from './components/Experience';
+import Skills from './components/Skills';
+import Projects from './components/Projects';
+import Contact from './components/Contact';
+import Footer from './components/Footer';
 import { I18nProvider, useI18n } from './i18n/I18nContext';
 
 function Page() {
   const { section } = useParams();
   const { t } = useI18n();
   const reduced = usePrefersReducedMotion();
-  const valid = !section || SECTIONS.includes(section);
+  const valid = !section || isSection(section);
 
   useEffect(() => {
-    if (!section || !SECTIONS.includes(section)) return;
+    if (!isSection(section)) return;
     document.getElementById(section)?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
   }, [section, reduced]);
 

@@ -3,12 +3,12 @@ import { Link } from 'react-router-dom';
 import useTypewriter from '../hooks/useTypewriter';
 import useActivity from '../hooks/useActivity';
 import portrait from '../assets/portrait.webp';
-import { GitHubIcon, LinkedInIcon, MailIcon, CoffeeIcon } from './Icons.jsx';
+import { GitHubIcon, LinkedInIcon, MailIcon, CoffeeIcon } from './Icons';
 import { SITE } from '../data/site';
 import usePortfolio from '../hooks/usePortfolio';
-import BtopPanel from './BtopPanel.jsx';
-import BtopHeatGraph, { heatStyle } from './BtopHeatGraph.jsx';
-import CMatrix from './CMatrix.jsx';
+import BtopPanel from './BtopPanel';
+import BtopHeatGraph, { heatStyle } from './BtopHeatGraph';
+import CMatrix from './CMatrix';
 import { useI18n } from '../i18n/I18nContext';
 
 const typeMs = 100;
@@ -17,7 +17,7 @@ const holdMs = 3000;
 
 export default function Hero() {
   const { t } = useI18n();
-  const typed = useTypewriter(t.hero.aboutMe, typeMs, deleteMs, holdMs);
+  const typed = useTypewriter(t.hero.aboutMe, { typeMs, deleteMs, holdMs });
   const { data } = usePortfolio();
   const basics = data?.basics;
   const avatar = basics?.image || portrait;
@@ -27,7 +27,7 @@ export default function Hero() {
   const [coffeeOn, setCoffeeOn] = useState(false);
   const [showHint, setShowHint] = useState(true);
   const { samples: activityData, tick } = useActivity(coffeeOn);
-  const cpuLoad = activityData[activityData.length - 1];
+  const cpuLoad = activityData.at(-1) ?? 0;
 
   const coffeeBtn = (
     <span className="relative inline-flex coffeeBtn">

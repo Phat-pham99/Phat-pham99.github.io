@@ -1,13 +1,13 @@
 import { useMemo } from 'react';
-import BtopPanel from './BtopPanel.jsx';
-import ProjectCard from './ProjectCard.jsx';
-import Skeleton from './Skeleton.jsx';
+import BtopPanel from './BtopPanel';
+import ProjectCard from './ProjectCard';
+import Skeleton from './Skeleton';
 import usePortfolio from '../hooks/usePortfolio';
 import useGitHubProjects from '../hooks/useGitHubProjects';
 import { SITE } from '../data/site';
 import { useI18n } from '../i18n/I18nContext';
 
-function repoSlug(url) {
+function repoSlug(url: string) {
   try {
     return new URL(url).pathname.split('/').filter(Boolean).pop()?.toLowerCase() ?? '';
   } catch {
@@ -22,7 +22,7 @@ export default function Projects() {
   const projects = data?.projects ?? [];
 
   const starsBySlug = useMemo(() => {
-    const map = new Map();
+    const map = new Map<string, number>();
     for (const p of ghProjects) map.set(p.repo.toLowerCase(), p.stars);
     return map;
   }, [ghProjects]);

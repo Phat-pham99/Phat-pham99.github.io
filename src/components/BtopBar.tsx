@@ -1,5 +1,27 @@
 import { memo } from 'react';
 
+const COLOR_MAP = {
+  brand: 'text-brand',
+  cpu: 'text-btop-cpu',
+  mem: 'text-btop-mem',
+  disk: 'text-btop-disk',
+  net: 'text-btop-net',
+  temp: 'text-btop-temp',
+  dim: 'text-btop-dim',
+};
+
+export type BarColor = keyof typeof COLOR_MAP;
+
+interface BtopBarProps {
+  label: string;
+  value: number;
+  max?: number;
+  width?: number;
+  color?: BarColor;
+  showPercent?: boolean;
+  unit?: string;
+}
+
 const BtopBar = memo(function BtopBar({
   label,
   value,
@@ -8,22 +30,12 @@ const BtopBar = memo(function BtopBar({
   color = 'brand',
   showPercent = true,
   unit = '',
-}) {
+}: BtopBarProps) {
   const pct = Math.min(100, Math.max(0, Math.round((value / max) * 100)));
   const filled = Math.round((pct / 100) * width);
   const empty = width - filled;
 
-  const colorMap = {
-    brand: 'text-brand',
-    cpu: 'text-btop-cpu',
-    mem: 'text-btop-mem',
-    disk: 'text-btop-disk',
-    net: 'text-btop-net',
-    temp: 'text-btop-temp',
-    dim: 'text-btop-dim',
-  };
-
-  const barColor = colorMap[color] || colorMap.brand;
+  const barColor = COLOR_MAP[color];
 
   return (
     <div className="flex items-center gap-2 font-mono text-xs">

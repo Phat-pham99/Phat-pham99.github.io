@@ -1,20 +1,28 @@
-import BtopPanel from './BtopPanel.jsx';
-import { GitHubIcon, LinkedInIcon, MailIcon, DownloadIcon } from './Icons.jsx';
+import BtopPanel from './BtopPanel';
+import { GitHubIcon, LinkedInIcon, MailIcon, DownloadIcon, type IconComponent } from './Icons';
 import { SITE } from '../data/site';
 import usePortfolio from '../hooks/usePortfolio';
 import { useI18n } from '../i18n/I18nContext';
 
-const ICON_MAP = {
+const ICON_MAP: Record<string, IconComponent> = {
   GitHub: GitHubIcon,
   LinkedIn: LinkedInIcon,
 };
+
+interface Channel {
+  label: string;
+  href: string;
+  display: string;
+  Icon: IconComponent | null;
+  external: boolean;
+}
 
 export default function Contact() {
   const { data } = usePortfolio();
   const { t } = useI18n();
   const basics = data?.basics;
 
-  const channels = [
+  const channels: Channel[] = [
     { label: 'email', href: `mailto:${basics?.email || SITE.email}`, display: basics?.email || SITE.email, Icon: MailIcon, external: false },
     ...(basics?.profiles || [])
       .filter((p) => p.network.toLowerCase() !== 'gitconnected')

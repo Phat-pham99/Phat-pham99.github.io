@@ -1,9 +1,9 @@
-import { useEffect, useId, useRef, useState } from 'react';
-import { LOCALES } from '../i18n/messages';
+import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react';
+import { LOCALES, type Language } from '../i18n/messages';
 import { useI18n } from '../i18n/I18nContext';
-import Flag from './Flag.jsx';
+import Flag from './Flag';
 
-const NAV_KEYS = {
+const NAV_KEYS: Record<string, (i: number, last: number) => number> = {
   ArrowDown: (i, last) => (i === last ? 0 : i + 1),
   ArrowUp: (i, last) => (i === 0 ? last : i - 1),
   Home: () => 0,
@@ -15,11 +15,11 @@ export default function LanguagePicker() {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(0);
   const menuId = useId();
-  const rootRef = useRef(null);
-  const buttonRef = useRef(null);
-  const itemRefs = useRef([]);
-  const current = LOCALES.find((locale) => locale.code === lang);
-  const preview = LOCALES[active];
+  const rootRef = useRef<HTMLDivElement>(null);
+  const buttonRef = useRef<HTMLButtonElement>(null);
+  const itemRefs = useRef<Array<HTMLButtonElement | null>>([]);
+  const current = LOCALES.find((locale) => locale.code === lang) ?? LOCALES[0];
+  const preview = LOCALES[active] ?? current;
 
   useEffect(() => {
     if (open) itemRefs.current[active]?.focus();
@@ -27,8 +27,8 @@ export default function LanguagePicker() {
 
   useEffect(() => {
     if (!open) return;
-    const closeOnOutside = (event) => {
-      if (!rootRef.current.contains(event.target)) setOpen(false);
+    const closeOnOutside = (event: PointerEvent) => {
+      if (!rootRef.current?.contains(event.target as Node)) setOpen(false);
     };
     document.addEventListener('pointerdown', closeOnOutside);
     return () => document.removeEventListener('pointerdown', closeOnOutside);
@@ -44,15 +44,16 @@ export default function LanguagePicker() {
     buttonRef.current?.focus();
   }
 
-  function choose(code) {
+  function choose(code: Language) {
     setLanguage(code);
     closeMenu();
   }
 
-  function onMenuKeyDown(event) {
-    if (Object.hasOwn(NAV_KEYS, event.key)) {
+  function onMenuKeyDown(event: KeyboardEvent<HTMLDivElement>) {
+    const move = Object.hasOwn(NAV_KEYS, event.key) ? NAV_KEYS[event.key] : undefined;
+    if (move) {
       event.preventDefault();
-      setActive((i) => NAV_KEYS[event.key](i, LOCALES.length - 1));
+      setActive((i) => move(i, LOCALES.length - 1));
     } else if (event.key === 'Escape') {
       event.preventDefault();
       closeMenu();

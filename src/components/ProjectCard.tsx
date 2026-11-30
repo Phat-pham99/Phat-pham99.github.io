@@ -1,8 +1,9 @@
-import Badge from './Badge.jsx';
-import { ArrowUpRightIcon, StarIcon } from './Icons.jsx';
+import Badge from './Badge';
+import { ArrowUpRightIcon, StarIcon } from './Icons';
 import { useI18n } from '../i18n/I18nContext';
+import type { PortfolioProject } from '../hooks/usePortfolio';
 
-const LANG_COLORS = {
+const LANG_COLORS: Record<string, string> = {
   Python: '#3572A5',
   JavaScript: '#f1e05a',
   TypeScript: '#3178c6',
@@ -13,7 +14,7 @@ const LANG_COLORS = {
   Dockerfile: '#384d54',
 };
 
-export default function ProjectCard({ project, stars }) {
+export default function ProjectCard({ project, stars }: { project: PortfolioProject; stars?: number }) {
   const { t } = useI18n();
   return (
     <article className="btop-row group flex flex-col border-b border-r border-zinc-800 bg-zinc-950/40 p-4 transition-colors hover:bg-zinc-900/40">

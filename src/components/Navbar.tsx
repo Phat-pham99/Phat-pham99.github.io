@@ -1,16 +1,16 @@
-import { Link, NavLink } from 'react-router-dom';
+import { NavLink } from 'react-router-dom';
 import { differenceInDays, differenceInYears, addYears } from 'date-fns';
 import { Palette } from 'lucide-react';
-import { GitHubIcon, MenuIcon, CloseIcon } from './Icons.jsx';
+import { GitHubIcon, MenuIcon, CloseIcon } from './Icons';
 import { SITE, SECTIONS } from '../data/site';
 import { useState, useMemo } from 'react';
-import useTheme, { PALETTES } from '../hooks/useTheme';
+import useTheme, { PALETTES, isPalette, isTheme } from '../hooks/useTheme';
 import { useI18n } from '../i18n/I18nContext';
-import LanguagePicker from './LanguagePicker.jsx';
+import LanguagePicker from './LanguagePicker';
 
 const BIRTH_DATE = new Date('1999-05-09');
 
-function linkClass({ isActive }) {
+function linkClass({ isActive }: { isActive: boolean }) {
   return `px-3 py-1 font-mono text-xs transition-colors hover:text-brand focus-visible:outline focus-visible:outline-1 focus-visible:outline-brand ${
     isActive ? 'text-brand bg-zinc-900' : 'text-zinc-500'
   }`;
@@ -67,7 +67,10 @@ export default function Navbar() {
             <span className="sr-only">{t.nav.theme}</span>
             <select
               value={`${palette}:${theme}`}
-              onChange={(event) => selectTheme(...event.target.value.split(':'))}
+              onChange={(event) => {
+                const [nextPalette, nextTheme] = event.target.value.split(':');
+                if (isPalette(nextPalette) && isTheme(nextTheme)) selectTheme(nextPalette, nextTheme);
+              }}
               className="absolute inset-0 cursor-pointer appearance-none opacity-0"
             >
               {PALETTES.map((p) => (

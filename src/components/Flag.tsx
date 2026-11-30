@@ -1,5 +1,8 @@
+import type { ReactElement } from 'react';
+import type { Country } from '../i18n/messages';
+
 // Inline SVGs because emoji flags render as plain letters on Windows.
-const FLAGS = {
+const FLAGS: Record<Country, ReactElement> = {
   US: (
     <>
       <rect width="30" height="20" fill="#fff" />
@@ -33,7 +36,7 @@ const FLAGS = {
   ),
 };
 
-export default function Flag({ country, className = '' }) {
+export default function Flag({ country, className = '' }: { country: Country; className?: string }) {
   return (
     <svg viewBox="0 0 30 20" className={`shrink-0 ring-1 ring-zinc-700/60 ${className}`} aria-hidden="true" focusable="false">
       {FLAGS[country]}

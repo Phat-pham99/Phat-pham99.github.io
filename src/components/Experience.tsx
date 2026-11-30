@@ -1,12 +1,12 @@
 import { useState } from 'react';
 import { differenceInMonths, differenceInYears, addYears, format } from 'date-fns';
-import BtopPanel from './BtopPanel.jsx';
-import BtopBar from './BtopBar.jsx';
-import Meme from './Meme.jsx';
-import usePortfolio from '../hooks/usePortfolio';
+import BtopPanel from './BtopPanel';
+import Meme from './Meme';
+import usePortfolio, { type Work } from '../hooks/usePortfolio';
 import { useI18n } from '../i18n/I18nContext';
+import type { Messages } from '../i18n/messages';
 
-function parseSummary(summary) {
+function parseSummary(summary: string) {
   if (!summary) return [];
   return summary
     .split(/\r?\n/)
@@ -14,7 +14,7 @@ function parseSummary(summary) {
     .filter(Boolean);
 }
 
-function ExperiencePopup({ job, pid, t }) {
+function ExperiencePopup({ job, pid, t }: { job: Work; pid: number; t: Messages }) {
   const projects = parseSummary(job.summary);
   const tech = job.highlights ?? [];
   return (
@@ -79,7 +79,7 @@ function ExperiencePopup({ job, pid, t }) {
   );
 }
 
-function durationLabel(startStr, endStr, t) {
+function durationLabel(startStr: string, endStr: string, t: Messages) {
   if (!startStr) return '—';
   const from = new Date(startStr);
   const to = endStr ? new Date(endStr) : new Date();
@@ -92,7 +92,7 @@ function durationLabel(startStr, endStr, t) {
   return parts.join(' ');
 }
 
-function formatRange(startStr, endStr, t) {
+function formatRange(startStr: string, endStr: string, t: Messages) {
   if (!startStr) return '—';
   const start = format(new Date(startStr), t.experience.dateFormat);
   const end = endStr ? format(new Date(endStr), t.experience.dateFormat) : t.experience.present;
@@ -103,9 +103,9 @@ export default function Experience() {
   const { status, data } = usePortfolio();
   const { t } = useI18n();
   const jobs = data?.work ?? [];
-  const [openIndex, setOpenIndex] = useState(null);
+  const [openIndex, setOpenIndex] = useState<number | null>(null);
 
-  const closeIf = (i) => setOpenIndex((cur) => (cur === i ? null : cur));
+  const closeIf = (i: number) => setOpenIndex((cur) => (cur === i ? null : cur));
 
   return (
     <section id="experience" className="mx-auto max-w-content border-x border-b border-zinc-800 scroll-mt-14">

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import matrix from 'cmatrix/dist/matrix.mjs';
+import matrix, { type MatrixInstance } from 'cmatrix/dist/matrix.mjs';
 
 const FONT_SIZE_BREAKPOINTS = [
   { max: 639, size: 10 }, // base / small
@@ -9,13 +9,21 @@ const FONT_SIZE_BREAKPOINTS = [
   { max: 1535, size: 20 }, // xl
 ];
 
-export function responsiveFontSize(width) {
+function responsiveFontSize(width: number) {
   if (width >= 1536) return 20;
   return FONT_SIZE_BREAKPOINTS.find((b) => width <= b.max)?.size ?? 16;
 }
 
-export default function CMatrix({ className = '', chars, font, font_size, color = '#0F0' }) {
-  const canvasRef = useRef(null);
+interface CMatrixProps {
+  className?: string;
+  chars?: string[];
+  font?: string;
+  font_size?: number;
+  color?: string;
+}
+
+export default function CMatrix({ className = '', chars, font, font_size, color = '#0F0' }: CMatrixProps) {
+  const canvasRef = useRef<HTMLCanvasElement & { _matrix?: MatrixInstance }>(null);
   const [viewportWidth, setViewportWidth] = useState(() =>
     typeof window === 'undefined' ? 0 : window.innerWidth
   );
@@ -30,6 +38,7 @@ export default function CMatrix({ className = '', chars, font, font_size, color 
 
   useEffect(() => {
     const canvas = canvasRef.current;
+    if (!canvas) return;
     const inst = {
       chars,
       font,

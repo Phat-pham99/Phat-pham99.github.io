@@ -1,14 +1,14 @@
 import { useId, useRef, useState } from 'react';
-import { siLinux, siNestjs, siPython, siReact, siDjango, siFastapi } from 'simple-icons';
-import BtopPanel from './BtopPanel.jsx';
-import BtopBar from './BtopBar.jsx';
-import Badge from './Badge.jsx'; //HERE -> Use Badge instead
-import { ArrowUpRightIcon, BriefcaseIcon, CloseIcon } from './Icons.jsx';
-import usePortfolio from '../hooks/usePortfolio';
-import useGitHubProjects from '../hooks/useGitHubProjects';
+import { siLinux, siNestjs, siPython, siReact, siDjango, siFastapi, type SimpleIcon } from 'simple-icons';
+import BtopPanel from './BtopPanel';
+import BtopBar from './BtopBar';
+import Badge from './Badge'; //HERE -> Use Badge instead
+import { ArrowUpRightIcon, BriefcaseIcon, CloseIcon } from './Icons';
+import usePortfolio, { type Skill } from '../hooks/usePortfolio';
+import useGitHubProjects, { type GitHubProject } from '../hooks/useGitHubProjects';
 import { useI18n } from '../i18n/I18nContext';
 
-const SKILL_ICONS = {
+const SKILL_ICONS: Record<string, SimpleIcon> = {
   linux: siLinux,
   nestjs: siNestjs,
   python: siPython,
@@ -17,15 +17,15 @@ const SKILL_ICONS = {
   fastapi: siFastapi
 };
 
-function normalizeTechnology(name) {
+function normalizeTechnology(name: string) {
   return name.trim().toLowerCase().replace(/[\s._-]/g, '');
 }
 
-function SkillBadge({ skill, projects }) {
+function SkillBadge({ skill, projects }: { skill: Skill; projects: GitHubProject[] }) {
   const { t } = useI18n();
   const [open, setOpen] = useState(false);
   const previewId = useId();
-  const triggerRef = useRef(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
   const technologies = [skill.name, ...(skill.keywords ?? [])].map(normalizeTechnology).filter(Boolean);
   const relatedProjects = projects.filter((project) =>
     (project.tech ?? []).some((technology) =>

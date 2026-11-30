@@ -8,8 +8,6 @@
     "moduleDetection": "force",
     "jsx": "react-jsx",
     "types": ["vite/client"],
-    "allowJs": true,
-    "checkJs": false,
     "noEmit": true,
     "isolatedModules": true,
     "verbatimModuleSyntax": true,
