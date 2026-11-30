@@ -4,8 +4,8 @@ import { Palette } from 'lucide-react';
 import { GitHubIcon, MenuIcon, CloseIcon } from './Icons.jsx';
 import { SITE, SECTIONS } from '../data/site';
 import { useState, useMemo } from 'react';
-import useTheme, { PALETTES } from '../hooks/useTheme.js';
-import { useI18n } from '../i18n/I18nContext.jsx';
+import useTheme, { PALETTES } from '../hooks/useTheme';
+import { useI18n } from '../i18n/I18nContext';
 import LanguagePicker from './LanguagePicker.jsx';
 
 const BIRTH_DATE = new Date('1999-05-09');

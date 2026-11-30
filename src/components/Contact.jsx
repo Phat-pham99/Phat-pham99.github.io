@@ -1,8 +1,8 @@
 import BtopPanel from './BtopPanel.jsx';
 import { GitHubIcon, LinkedInIcon, MailIcon, DownloadIcon } from './Icons.jsx';
 import { SITE } from '../data/site';
-import usePortfolio from '../hooks/usePortfolio.js';
-import { useI18n } from '../i18n/I18nContext.jsx';
+import usePortfolio from '../hooks/usePortfolio';
+import { useI18n } from '../i18n/I18nContext';
 
 const ICON_MAP = {
   GitHub: GitHubIcon,

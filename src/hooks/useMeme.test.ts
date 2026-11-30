@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { fetchMeme } from './useMeme';
 import { LOCAL_MEMES, pickLocalMeme } from '../data/memes';
 
@@ -7,6 +7,10 @@ function mockFetch(handler: (url: URL, init?: RequestInit) => Response | Promise
 }
 
 describe('fetchMeme', () => {
+  beforeEach(() => {
+    vi.stubEnv('VITE_MEME_API_KEY', 'test-key');
+  });
+
   it('requests a random coding meme and normalizes the payload', async () => {
     const requests: URL[] = [];
     mockFetch((url) => {
@@ -23,7 +27,7 @@ describe('fetchMeme', () => {
     const [url] = requests;
     expect(url && url.origin + url.pathname).toBe('https://api.apileague.com/retrieve-random-meme');
     expect(url?.searchParams.get('keywords')).toBe('coding');
-    expect(url?.searchParams.get('api-key')).toBeTruthy();
+    expect(url?.searchParams.get('api-key')).toBe('test-key');
     expect(meme).toEqual({ url: 'https://preview.redd.it/meme.jpg?auto=webp&s=abc', width: 716, height: 801 });
   });
 
@@ -45,6 +49,13 @@ describe('fetchMeme', () => {
 
     mockFetch(() => Response.json({ unexpected: true }));
     await expect(fetchMeme()).rejects.toThrow(/Invalid meme API response/);
+  });
+
+  it('rejects without calling the API when no key is configured', async () => {
+    vi.stubEnv('VITE_MEME_API_KEY', '');
+    const fetchSpy = mockFetch(() => Response.json({ url: 'https://example.com/meme.png' }));
+    await expect(fetchMeme()).rejects.toThrow(/not configured/);
+    expect(fetchSpy).not.toHaveBeenCalled();
   });
 
   it('forwards cancellation to the request', async () => {

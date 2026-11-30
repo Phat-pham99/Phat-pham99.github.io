@@ -1,3 +1,10 @@
+export interface LocalMeme {
+  id: string;
+  width: number;
+  height: number;
+  alt: string;
+}
+
 export const LOCAL_MEMES = [
   {
     id: 'microservices-boats',
@@ -17,8 +24,11 @@ export const LOCAL_MEMES = [
     height: 521,
     alt: 'Meme: "running 700 microservices" paired with a strained cortex gauge, and "running 1 big monolith" paired with a relaxed one.',
   },
-];
+] as const satisfies readonly LocalMeme[];
 
-export function pickLocalMeme(random = Math.random) {
-  return LOCAL_MEMES[Math.floor(random() * LOCAL_MEMES.length)];
+export type BundledMeme = (typeof LOCAL_MEMES)[number];
+export type LocalMemeId = BundledMeme['id'];
+
+export function pickLocalMeme(random: () => number = Math.random) {
+  return LOCAL_MEMES[Math.floor(random() * LOCAL_MEMES.length)] ?? LOCAL_MEMES[0];
 }

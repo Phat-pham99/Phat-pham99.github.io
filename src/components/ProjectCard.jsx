@@ -1,6 +1,6 @@
 import Badge from './Badge.jsx';
 import { ArrowUpRightIcon, StarIcon } from './Icons.jsx';
-import { useI18n } from '../i18n/I18nContext.jsx';
+import { useI18n } from '../i18n/I18nContext';
 
 const LANG_COLORS = {
   Python: '#3572A5',

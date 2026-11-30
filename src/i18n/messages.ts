@@ -17,11 +17,11 @@ const en = {
     aria: 'Intro',
     aboutMe: ['Software Developer 👨‍💻🐍 ', 'Linux enthusiast 🐧', 'FOSS advocate 🆓⛓️‍💥', 'Cat lover 😺🐈'],
     systemInfo: 'SYSTEM INFO',
-    portrait: (name) => (name ? `Portrait of ${name}` : 'Portrait'),
+    portrait: (name?: string) => (name ? `Portrait of ${name}` : 'Portrait'),
     projects: 'Projects',
     contact: 'Contact',
     matrix: 'Wake up, Neo 😎👨🏼‍💻',
-    runsActive: (n) => `${n} runs active`,
+    runsActive: (n: number) => `${n} runs active`,
     activity: 'ACTIVITY',
     coffee: 'coffee',
     on: 'on',
@@ -41,7 +41,7 @@ const en = {
     bio: 'BIO / README',
     env: 'ENV / VARIABLES',
     // null keeps the live gitconnected summary
-    summary: null,
+    summary: null as string | null,
     quote: "If the path to what you want seems too easy.. then you're on the wrong path",
     quoteAuthor: 'Monkey D. Luffy ...or Shank ? Dunno, man',
     editorTitle: 'Micro — a modern, intuitive terminal-based text editor',
@@ -52,17 +52,17 @@ const en = {
   },
   experience: {
     title: 'PROCESSES / CAREER',
-    tasks: (n) => `${n} tasks`,
+    tasks: (n: number) => `${n} tasks`,
     loading: 'fetching processes...',
     empty: 'no process data available',
-    details: (position) => `${position} details`,
-    rowLabel: (position, company) => `${position} at ${company} — show details`,
+    details: (position: string) => `${position} details`,
+    rowLabel: (position: string, company: string) => `${position} at ${company} — show details`,
     projects: '// projects',
     stack: '// stack',
     present: 'Present',
     dateFormat: 'MMM yyyy',
-    years: (n) => `${n} yr${n > 1 ? 's' : ''}`,
-    months: (n) => `${n} mo${n > 1 ? 's' : ''}`,
+    years: (n: number) => `${n} yr${n > 1 ? 's' : ''}`,
+    months: (n: number) => `${n} mo${n > 1 ? 's' : ''}`,
     zero: '0 mos',
   },
   meme: {
@@ -74,27 +74,27 @@ const en = {
   skills: {
     title: 'SKILLS / TOOLKIT',
     loading: 'fetching...',
-    entries: (n) => `${n} entries`,
-    showProjects: (name) => `Show projects using ${name}`,
-    projectsUsing: (name) => `Projects using ${name}`,
-    previewTitle: (name) => `${name} / PROJECTS`,
+    entries: (n: number) => `${n} entries`,
+    showProjects: (name: string) => `Show projects using ${name}`,
+    projectsUsing: (name: string) => `Projects using ${name}`,
+    previewTitle: (name: string) => `${name} / PROJECTS`,
     closePreview: 'Close project preview',
     githubLoading: 'Fetching GitHub projects...',
     githubError: 'GitHub projects unavailable. Please try again later.',
     languagesTitle: 'LOCALES / LANGUAGES',
     languagesEmpty: 'no locale data available',
-    languageNames: {},
-    fluency: {},
+    languageNames: {} as Record<string, string>,
+    fluency: {} as Record<string, string>,
   },
   projects: {
     title: 'PACKAGES / PROJECTS',
     loading: 'fetching...',
     loadingLabel: 'Loading projects',
-    items: (n) => `${n} items`,
+    items: (n: number) => `${n} items`,
     error: 'failed to fetch portfolio data — gitconnected API unreachable',
     seeAll: 'See all on GitHub →',
-    open: (repo) => `Open ${repo}`,
-    stars: (n) => `${n} star${n === 1 ? '' : 's'}`,
+    open: (repo: string) => `Open ${repo}`,
+    stars: (n: number) => `${n} star${n === 1 ? '' : 's'}`,
   },
   contact: {
     title: 'NET / CONNECTIONS',
@@ -104,7 +104,9 @@ const en = {
   footer: { menu: 'menu', navigate: 'navigate', quit: 'quit', source: 'source', top: 'top' },
 };
 
-const vi = {
+export type Messages = typeof en;
+
+const vi: Messages = {
   meta: { title: 'Phạm Hồng Phát — Kỹ sư phần mềm cấp cao' },
   app: { skip: 'Chuyển đến nội dung' },
   nav: {
@@ -216,7 +218,7 @@ const vi = {
   footer: { menu: 'menu', navigate: 'di chuyển', quit: 'thoát', source: 'mã nguồn', top: 'lên đầu' },
 };
 
-const ja = {
+const ja: Messages = {
   meta: { title: 'Phat Pham — シニアソフトウェアエンジニア' },
   app: { skip: 'コンテンツへスキップ' },
   nav: {
@@ -328,7 +330,7 @@ const ja = {
   footer: { menu: 'メニュー', navigate: '移動', quit: '終了', source: 'ソース', top: 'トップ' },
 };
 
-const fi = {
+const fi: Messages = {
   meta: { title: 'Phat Pham — Senior-ohjelmistoinsinööri' },
   app: { skip: 'Siirry sisältöön' },
   nav: {
@@ -446,7 +448,14 @@ export const LOCALES = [
   { code: 'vi', locale: 'vi_VN', country: 'VN', name: 'Tiếng Việt', greeting: 'Xin chào' },
   { code: 'ja', locale: 'ja_JP', country: 'JP', name: '日本語', greeting: 'こんにちは' },
   { code: 'fi', locale: 'fi_FI', country: 'FI', name: 'Suomi', greeting: 'Hei' },
-];
+] as const;
 
-export const MESSAGES = { en, vi, ja, fi };
-export const LANGUAGES = LOCALES.map((locale) => locale.code);
+export type Language = (typeof LOCALES)[number]['code'];
+export type Country = (typeof LOCALES)[number]['country'];
+
+export const MESSAGES: Record<Language, Messages> = { en, vi, ja, fi };
+export const LANGUAGES: Language[] = LOCALES.map((locale) => locale.code);
+
+export function isLanguage(value: string | null | undefined): value is Language {
+  return LANGUAGES.some((code) => code === value);
+}

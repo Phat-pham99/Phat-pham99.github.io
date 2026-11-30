@@ -1,15 +1,15 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import useTypewriter from '../hooks/useTypewriter.js';
-import useActivity from '../hooks/useActivity.js';
+import useTypewriter from '../hooks/useTypewriter';
+import useActivity from '../hooks/useActivity';
 import portrait from '../assets/portrait.webp';
 import { GitHubIcon, LinkedInIcon, MailIcon, CoffeeIcon } from './Icons.jsx';
 import { SITE } from '../data/site';
-import usePortfolio from '../hooks/usePortfolio.js';
+import usePortfolio from '../hooks/usePortfolio';
 import BtopPanel from './BtopPanel.jsx';
 import BtopHeatGraph, { heatStyle } from './BtopHeatGraph.jsx';
 import CMatrix from './CMatrix.jsx';
-import { useI18n } from '../i18n/I18nContext.jsx';
+import { useI18n } from '../i18n/I18nContext';
 
 const typeMs = 100;
 const deleteMs = 50;

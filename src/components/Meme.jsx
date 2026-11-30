@@ -1,7 +1,7 @@
 import { memo } from 'react';
 import BtopPanel from './BtopPanel.jsx';
-import useMeme from '../hooks/useMeme.js';
-import { useI18n } from '../i18n/I18nContext.jsx';
+import useMeme from '../hooks/useMeme';
+import { useI18n } from '../i18n/I18nContext';
 import microservicesBoats from '../assets/Microservices_meme_1.jpeg';
 import microservicesIq from '../assets/Microservices_meme_2.jpeg';
 import microservicesCortex from '../assets/Microservices_meme_3.png';

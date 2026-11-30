@@ -4,9 +4,9 @@ import BtopPanel from './BtopPanel.jsx';
 import BtopBar from './BtopBar.jsx';
 import Badge from './Badge.jsx'; //HERE -> Use Badge instead
 import { ArrowUpRightIcon, BriefcaseIcon, CloseIcon } from './Icons.jsx';
-import usePortfolio from '../hooks/usePortfolio.js';
-import useGitHubProjects from '../hooks/useGitHubProjects.js';
-import { useI18n } from '../i18n/I18nContext.jsx';
+import usePortfolio from '../hooks/usePortfolio';
+import useGitHubProjects from '../hooks/useGitHubProjects';
+import { useI18n } from '../i18n/I18nContext';
 
 const SKILL_ICONS = {
   linux: siLinux,

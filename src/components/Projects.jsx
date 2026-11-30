@@ -2,10 +2,10 @@ import { useMemo } from 'react';
 import BtopPanel from './BtopPanel.jsx';
 import ProjectCard from './ProjectCard.jsx';
 import Skeleton from './Skeleton.jsx';
-import usePortfolio from '../hooks/usePortfolio.js';
-import useGitHubProjects from '../hooks/useGitHubProjects.js';
+import usePortfolio from '../hooks/usePortfolio';
+import useGitHubProjects from '../hooks/useGitHubProjects';
 import { SITE } from '../data/site';
-import { useI18n } from '../i18n/I18nContext.jsx';
+import { useI18n } from '../i18n/I18nContext';
 
 function repoSlug(url) {
   try {

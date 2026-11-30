@@ -15,14 +15,23 @@ export function usePrefersReducedMotion() {
   return reduced;
 }
 
-function getGraphemes(str) {
+function getGraphemes(str: string) {
   if (typeof Intl !== 'undefined' && Intl.Segmenter) {
     return Array.from(new Intl.Segmenter('en', { granularity: 'grapheme' }).segment(str)).map((s) => s.segment);
   }
   return [...str];
 }
 
-export default function useTypewriter(phrases, { typeMs = 60, deleteMs = 35, holdMs = 1600 } = {}) {
+export interface TypewriterOptions {
+  typeMs?: number;
+  deleteMs?: number;
+  holdMs?: number;
+}
+
+export default function useTypewriter(
+  phrases: readonly string[],
+  { typeMs = 60, deleteMs = 35, holdMs = 1600 }: TypewriterOptions = {},
+) {
   const reduced = usePrefersReducedMotion();
   const [index, setIndex] = useState(0);
   const [length, setLength] = useState(0);
@@ -39,7 +48,7 @@ export default function useTypewriter(phrases, { typeMs = 60, deleteMs = 35, hol
 
   useEffect(() => {
     if (reduced) return;
-    const current = graphemeLists[index % graphemeLists.length];
+    const current = graphemeLists[index % graphemeLists.length] ?? [];
 
     if (!deleting && length === current.length) {
       const timer = setTimeout(() => setDeleting(true), holdMs);
@@ -54,7 +63,7 @@ export default function useTypewriter(phrases, { typeMs = 60, deleteMs = 35, hol
     return () => clearTimeout(timer);
   }, [length, deleting, index, graphemeLists, phrases, reduced, holdMs, typeMs, deleteMs]);
 
-  if (reduced) return phrases[0];
-  const current = graphemeLists[index % graphemeLists.length];
+  if (reduced) return phrases[0] ?? '';
+  const current = graphemeLists[index % graphemeLists.length] ?? [];
   return current.slice(0, length).join('');
 }

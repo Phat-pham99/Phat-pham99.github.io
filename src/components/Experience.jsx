@@ -3,8 +3,8 @@ import { differenceInMonths, differenceInYears, addYears, format } from 'date-fn
 import BtopPanel from './BtopPanel.jsx';
 import BtopBar from './BtopBar.jsx';
 import Meme from './Meme.jsx';
-import usePortfolio from '../hooks/usePortfolio.js';
-import { useI18n } from '../i18n/I18nContext.jsx';
+import usePortfolio from '../hooks/usePortfolio';
+import { useI18n } from '../i18n/I18nContext';
 
 function parseSummary(summary) {
   if (!summary) return [];

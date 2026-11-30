@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { BrowserRouter, Navigate, Route, Routes, useParams } from 'react-router-dom';
-import { usePrefersReducedMotion } from './hooks/useTypewriter.js';
+import { usePrefersReducedMotion } from './hooks/useTypewriter';
 import { SECTIONS } from './data/site';
 import Navbar from './components/Navbar.jsx';
 import Hero from './components/Hero.jsx';
@@ -10,7 +10,7 @@ import Skills from './components/Skills.jsx';
 import Projects from './components/Projects.jsx';
 import Contact from './components/Contact.jsx';
 import Footer from './components/Footer.jsx';
-import { I18nProvider, useI18n } from './i18n/I18nContext.jsx';
+import { I18nProvider, useI18n } from './i18n/I18nContext';
 
 function Page() {
   const { section } = useParams();

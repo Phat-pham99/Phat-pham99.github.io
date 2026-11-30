@@ -1,5 +1,5 @@
 import { SITE } from '../data/site';
-import { useI18n } from '../i18n/I18nContext.jsx';
+import { useI18n } from '../i18n/I18nContext';
 
 export default function Footer() {
   const { t } = useI18n();
