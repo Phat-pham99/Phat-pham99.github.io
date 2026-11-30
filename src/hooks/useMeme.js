@@ -4,6 +4,7 @@ import { pickLocalMeme } from '../data/memes.js';
 const API = 'https://api.apileague.com/retrieve-random-meme';
 const API_KEY = import.meta.env?.VITE_MEME_API_KEY || 'ecee296f96344544bd6ad8bdf059f51d';
 
+/** @param {{ keywords?: string, signal?: AbortSignal }} [options] */
 export async function fetchMeme({ keywords = 'coding', signal } = {}) {
   const url = new URL(API);
   url.searchParams.set('keywords', keywords);
