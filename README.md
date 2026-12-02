@@ -5,7 +5,7 @@
 > Biomedical engineer turned software engineer. Python, JavaScript, Data Science. \
 > **Live at [phatpham.work](https://phatpham.work)**
 
-A single-page, dark dev-terminal themed portfolio styled like a live `btop` / system-monitor dashboard. Interactive terminal widgets, a Matrix rain canvas, GitHub-powered project feed, and refresh-safe deep links — built with **React + Vite + Tailwind CSS**.
+A single-page, dark dev-terminal themed portfolio styled like a live `btop` / system-monitor dashboard. Interactive terminal widgets, a Matrix rain canvas, GitHub-powered project feed, and refresh-safe deep links — built with **React + TypeScript + Vite + Tailwind CSS**.
 
 ---
 
@@ -22,26 +22,29 @@ A single-page, dark dev-terminal themed portfolio styled like a live `btop` / sy
 
 ## 🚀 Quickstart
 
-Prerequisites: [Node.js](https://nodejs.org) 18+ and npm.
+Prerequisites: [Node.js](https://nodejs.org) 20.19+ and npm (22.12+ to run tests).
 
 ```bash
 npm install        # install dependencies
 npm run dev        # local dev server  → http://localhost:5173
-npm run build      # production build  → dist/
-npm run preview    # preview the build → http://localhost:5173
+npm run typecheck  # tsc -b (TypeScript 7)
+npm run lint       # oxlint
+npm test           # vitest run
+npm run build      # typecheck + production build → dist/
+npm run preview    # preview the build → http://localhost:4173
 ```
 
 ### Project data sources
 
-- **SKILLS / TOOLKIT previews:** `GET https://api.github.com/users/{username}/repos`, using the account in `src/data/site.js`. Fetches all pages of public repositories, including forks, 100 per page. Matches skill names and keywords against each repository's topics only, ignoring case, spaces, dots, underscores, and hyphens.
+- **SKILLS / TOOLKIT previews:** `GET https://api.github.com/users/{username}/repos`, using the account in `src/data/site.ts`. Fetches all pages of public repositories, including forks, 100 per page. Matches skill names and keywords against each repository's topics only, ignoring case, spaces, dots, underscores, and hyphens.
 - **PACKAGES / PROJECTS:** the `projects` collection from gitconnected. Project badges use its topic tags (`keywords`), not `languages`; projects without topic tags show no badges. The separate primary-language indicator is unchanged. Skill names, profile information, and spoken languages also continue to come from gitconnected.
 - Add GitHub repository topics such as `python`, `react`, `nestjs`, or `linux` to associate skills. The language field is not used for matching; repositories without matching topics do not appear in skill previews.
 - GitHub requests are unauthenticated (normally 60 requests/hour per IP). Successful results are cached until a page reload; API failures leave skill badges visible and display an unavailable status without substituting gitconnected projects. No API token is required or embedded in the browser bundle.
 
-Run the GitHub loader regression tests (Node.js 20+):
+Run the regression tests (GitHub loader, meme loader, activity graph, i18n parity):
 
 ```sh
-node --test src/hooks/useGitHubProjects.test.js
+npm test
 ```
 
 ## 📦 Deployment
@@ -51,7 +54,7 @@ The site is built as a static bundle and served from GitHub Pages (via the `gh-p
 A GitHub Actions workflow (`.github/workflows/deploy.yml`) runs on every push to `main`:
 
 1. `npm ci`
-2. `npm run build` (Vite → `dist/`)
+2. `npm run build` (`tsc -b` → Vite → `dist/`)
 3. Publishes `dist/` to the `gh-pages` branch via `peaceiris/actions-gh-pages`
 
 Deployment is **automatic** — merge to `main` and GitHub Pages ships the latest build.
@@ -72,15 +75,19 @@ npm run deploy      # gh-pages -d dist  (push dist/ to gh-pages branch)
     ├── assets/                    # images (portrait.webp)
     ├── components/                # panels, cards, icons, Matrix rain
     ├── data/                      # site config, featured repos, fallback project snapshot
-    ├── hooks/                     # useTypewriter, usePortfolio, ...
-    ├── App.jsx                    # section layout
-    └── main.jsx                   # entry
+    ├── hooks/                     # useTypewriter, usePortfolio, ... (+ *.test.ts)
+    ├── i18n/                      # EN/VI/JA/FI messages and I18nProvider
+    ├── types/                     # ambient declarations for untyped packages
+    ├── App.tsx                    # section layout
+    └── main.tsx                   # entry
 ```
 
 ## 🧰 Tech stack
 
 - **React 18** — UI
+- **TypeScript 7** — strict type checking (`noUncheckedIndexedAccess`)
 - **Vite 6** — build tool
+- **Vitest** / **oxlint** — tests and linting
 - **Tailwind CSS 3** — styling, custom terminal/coffee animations
 - **React Router 6** — deep-link routing
 - **date-fns** — dynamic tenure/timeline math
@@ -89,7 +96,9 @@ npm run deploy      # gh-pages -d dist  (push dist/ to gh-pages branch)
 
 ## 🔑 Key environment
 
-No environment variables are required. Do not put GitHub access tokens in `VITE_*` variables: Vite exposes them in the public client bundle.
+- `VITE_MEME_API_KEY` (optional) — API League key for the MEME / CACHE panel. Copy `.env.example` to `.env.local` for local dev; CI reads the `VITE_MEME_API_KEY` repository secret. Without it the panel shows bundled local memes. The key is embedded in the public bundle, so use a free, rate-limited key.
+
+Do not put GitHub access tokens in `VITE_*` variables: Vite exposes them in the public client bundle.
 
 ## 📄 License
 
