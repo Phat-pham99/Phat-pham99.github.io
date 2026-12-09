@@ -24,6 +24,8 @@ jobs:
 
       - name: Build
         run: npm run build
+        env:
+          VITE_MEME_API_KEY: ${{ secrets.VITE_MEME_API_KEY }}
 
       - name: Deploy
         uses: peaceiris/actions-gh-pages@v4
