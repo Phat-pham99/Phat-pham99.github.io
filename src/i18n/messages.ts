@@ -102,6 +102,33 @@ const en = {
     tagline: 'Open to interesting problems, OSS collaboration and a good cup of coffee.',
   },
   footer: { menu: 'menu', navigate: 'navigate', quit: 'quit', source: 'source', top: 'top' },
+  clock: {
+    chip: (time: string, status: string) => `Phat's local time: ${time} · ${status}`,
+    title: 'TIME / ZONES',
+    mapTitle: 'MAP / DAYLIGHT',
+    mapLabel: 'ASCII world map with day and night shading and pinned cities',
+    statusTitle: 'STATUS / AVAILABILITY',
+    homeCity: 'Ho Chi Minh City',
+    myTime: "Phat's local time",
+    status: { online: 'online — working hours', maybe: 'maybe — off hours, may still reply', asleep: 'asleep — expect a reply tomorrow' },
+    statusShort: { online: 'online', maybe: 'maybe', asleep: 'asleep' },
+    workingHours: 'working hours: Mon–Fri 09:00–18:00',
+    yourTime: 'your time',
+    vsYou: 'vs you',
+    home: 'home',
+    open: 'open',
+    closed: 'closed',
+    daylight: { day: 'daytime', twilight: 'twilight', night: 'night' },
+    format: 'Time format',
+    addLabel: 'Add a time zone',
+    addPlaceholder: 'search zones, e.g. Berlin',
+    noMatch: 'no matching zone',
+    full: (n: number) => `limit reached (${n})`,
+    remove: (name: string) => `Remove ${name}`,
+    reset: 'reset',
+    resetLabel: 'Reset to default cities',
+    zones: (n: number) => `${n} zones`,
+  },
 };
 
 export type Messages = typeof en;
@@ -216,6 +243,33 @@ const vi: Messages = {
     tagline: 'Sẵn sàng cho những bài toán thú vị, hợp tác mã nguồn mở và một tách cà phê ngon.',
   },
   footer: { menu: 'menu', navigate: 'di chuyển', quit: 'thoát', source: 'mã nguồn', top: 'lên đầu' },
+  clock: {
+    chip: (time, status) => `Giờ địa phương của Phát: ${time} · ${status}`,
+    title: 'THỜI GIAN / MÚI GIỜ',
+    mapTitle: 'BẢN ĐỒ / NGÀY ĐÊM',
+    mapLabel: 'Bản đồ thế giới ASCII với vùng ngày, đêm và các thành phố đã ghim',
+    statusTitle: 'TRẠNG THÁI / SẴN SÀNG',
+    homeCity: 'TP. Hồ Chí Minh',
+    myTime: 'Giờ địa phương của Phát',
+    status: { online: 'trực tuyến — giờ làm việc', maybe: 'có thể — ngoài giờ, vẫn có thể trả lời', asleep: 'đang ngủ — sẽ trả lời vào ngày mai' },
+    statusShort: { online: 'trực tuyến', maybe: 'có thể', asleep: 'đang ngủ' },
+    workingHours: 'giờ làm việc: T2–T6 09:00–18:00',
+    yourTime: 'giờ của bạn',
+    vsYou: 'so với bạn',
+    home: 'nhà',
+    open: 'mở cửa',
+    closed: 'đóng cửa',
+    daylight: { day: 'ban ngày', twilight: 'chạng vạng', night: 'ban đêm' },
+    format: 'Định dạng giờ',
+    addLabel: 'Thêm múi giờ',
+    addPlaceholder: 'tìm múi giờ, ví dụ Berlin',
+    noMatch: 'không tìm thấy múi giờ',
+    full: (n) => `đã đạt giới hạn (${n})`,
+    remove: (name) => `Xóa ${name}`,
+    reset: 'đặt lại',
+    resetLabel: 'Khôi phục các thành phố mặc định',
+    zones: (n) => `${n} múi giờ`,
+  },
 };
 
 const ja: Messages = {
@@ -328,6 +382,33 @@ const ja: Messages = {
     tagline: '面白い課題、OSS でのコラボ、そして美味しいコーヒーをいつでも歓迎します。',
   },
   footer: { menu: 'メニュー', navigate: '移動', quit: '終了', source: 'ソース', top: 'トップ' },
+  clock: {
+    chip: (time, status) => `Phat の現地時刻: ${time} · ${status}`,
+    title: '時刻 / タイムゾーン',
+    mapTitle: 'マップ / 昼夜',
+    mapLabel: '昼夜の陰影とピン留めした都市を表示する ASCII 世界地図',
+    statusTitle: 'ステータス / 対応状況',
+    homeCity: 'ホーチミン市',
+    myTime: 'Phat の現地時刻',
+    status: { online: 'オンライン — 勤務時間中', maybe: '対応できるかも — 勤務時間外', asleep: '就寝中 — 返信は明日になります' },
+    statusShort: { online: 'オンライン', maybe: '対応できるかも', asleep: '就寝中' },
+    workingHours: '勤務時間: 月〜金 09:00–18:00',
+    yourTime: 'あなたの時刻',
+    vsYou: 'あなたとの差',
+    home: 'ホーム',
+    open: '営業中',
+    closed: '営業時間外',
+    daylight: { day: '昼', twilight: '薄明', night: '夜' },
+    format: '時刻の形式',
+    addLabel: 'タイムゾーンを追加',
+    addPlaceholder: 'タイムゾーンを検索 (例: Berlin)',
+    noMatch: '一致するタイムゾーンがありません',
+    full: (n) => `上限に達しました (${n})`,
+    remove: (name) => `${name} を削除`,
+    reset: 'リセット',
+    resetLabel: 'デフォルトの都市に戻す',
+    zones: (n) => `${n} 件のタイムゾーン`,
+  },
 };
 
 const fi: Messages = {
@@ -440,6 +521,33 @@ const fi: Messages = {
     tagline: 'Avoin kiinnostaville ongelmille, avoimen lähdekoodin yhteistyölle ja hyvälle kupilliselle kahvia.',
   },
   footer: { menu: 'valikko', navigate: 'siirry', quit: 'lopeta', source: 'lähdekoodi', top: 'ylös' },
+  clock: {
+    chip: (time, status) => `Phatin paikallinen aika: ${time} · ${status}`,
+    title: 'AIKA / VYÖHYKKEET',
+    mapTitle: 'KARTTA / PÄIVÄNVALO',
+    mapLabel: 'ASCII-maailmankartta, jossa näkyvät päivä, yö ja kiinnitetyt kaupungit',
+    statusTitle: 'TILA / TAVOITETTAVUUS',
+    homeCity: 'Hồ Chí Minhin kaupunki',
+    myTime: 'Phatin paikallinen aika',
+    status: { online: 'paikalla — työaika', maybe: 'ehkä — työajan ulkopuolella, voi silti vastata', asleep: 'nukkuu — vastaus huomenna' },
+    statusShort: { online: 'paikalla', maybe: 'ehkä', asleep: 'nukkuu' },
+    workingHours: 'työaika: ma–pe 09:00–18:00',
+    yourTime: 'sinun aikasi',
+    vsYou: 'ero sinuun',
+    home: 'koti',
+    open: 'auki',
+    closed: 'kiinni',
+    daylight: { day: 'päivä', twilight: 'hämärä', night: 'yö' },
+    format: 'Ajan muoto',
+    addLabel: 'Lisää aikavyöhyke',
+    addPlaceholder: 'hae vyöhykettä, esim. Berlin',
+    noMatch: 'ei osumia',
+    full: (n) => `raja täynnä (${n})`,
+    remove: (name) => `Poista ${name}`,
+    reset: 'palauta',
+    resetLabel: 'Palauta oletuskaupungit',
+    zones: (n) => `${n} vyöhykettä`,
+  },
 };
 
 // Endonyms and greetings stay in their own language regardless of the active UI language.
@@ -458,4 +566,9 @@ export const LANGUAGES: Language[] = LOCALES.map((locale) => locale.code);
 
 export function isLanguage(value: string | null | undefined): value is Language {
   return LANGUAGES.some((code) => code === value);
+}
+
+/** BCP 47 tag for Intl formatters, e.g. 'vi' → 'vi-VN'. */
+export function localeTag(lang: Language) {
+  return (LOCALES.find((locale) => locale.code === lang)?.locale ?? 'en_US').replace('_', '-');
 }
