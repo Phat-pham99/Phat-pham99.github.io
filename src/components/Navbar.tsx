@@ -7,11 +7,12 @@ import { useState, useMemo } from 'react';
 import useTheme, { PALETTES, isPalette, isTheme } from '../hooks/useTheme';
 import { useI18n } from '../i18n/I18nContext';
 import LanguagePicker from './LanguagePicker';
+import ClockChip from './ClockChip';
 
 const BIRTH_DATE = new Date('1999-05-09');
 
 function linkClass({ isActive }: { isActive: boolean }) {
-  return `px-3 py-1 font-mono text-xs transition-colors hover:text-brand focus-visible:outline focus-visible:outline-1 focus-visible:outline-brand ${
+  return `whitespace-nowrap px-3 py-1 font-mono text-xs transition-colors hover:text-brand focus-visible:outline focus-visible:outline-1 focus-visible:outline-brand ${
     isActive ? 'text-brand bg-zinc-900' : 'text-zinc-500'
   }`;
 }
@@ -57,6 +58,7 @@ export default function Navbar() {
 
         {/* Right */}
         <div className="flex shrink-0 items-center">
+          <ClockChip />
           <LanguagePicker />
           {/* Transparent native select over the icon keeps keyboard and mobile pickers accessible */}
           <label
