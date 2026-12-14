@@ -2,6 +2,7 @@ declare module 'cmatrix/dist/matrix.mjs' {
   export interface MatrixInstance {
     stop(): void;
     clear(): void;
+    resize?(width: number, height: number): void;
   }
 
   export interface MatrixOptions {
